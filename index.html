@@ -1,72 +1,215 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10131d">
-  <title>رها استودیو | سازنده ویدئو با هوش مصنوعی</title>
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raha Video Studio</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Tahoma,Arial,sans-serif;
+ background:#090d19;
+ color:white;
+}
+header{
+ padding:22px 16px;
+ background:#111a30;
+ border-bottom:1px solid #293650;
+ text-align:center;
+}
+.logo{
+ font-size:27px;
+ font-weight:bold;
+ color:#a78bfa;
+}
+header p{color:#aab5ca;font-size:13px}
+.container{
+ max-width:650px;
+ margin:25px auto;
+ padding:16px;
+}
+.card{
+ background:#141e34;
+ border:1px solid #293650;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:18px;
+}
+h2{font-size:19px;color:#c4b5fd}
+label{
+ display:block;
+ margin:17px 0 9px;
+ color:#dbe3f5;
+ font-size:14px;
+}
+textarea,select,input{
+ width:100%;
+ padding:14px;
+ border-radius:10px;
+ border:1px solid #394967;
+ background:#0b1325;
+ color:white;
+ font-size:15px;
+ outline:none;
+}
+textarea{min-height:120px;resize:vertical}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:12px;
+ background:linear-gradient(100deg,#7c3aed,#2563eb);
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+ margin-top:15px;
+ cursor:pointer;
+}
+button:active{opacity:.8}
+.secondary{background:#263650}
+#result{
+ display:none;
+ white-space:pre-wrap;
+ line-height:2;
+ background:#0b1325;
+ padding:15px;
+ border-radius:12px;
+ margin-top:15px;
+ overflow-wrap:anywhere;
+}
+footer{
+ text-align:center;
+ color:#8491a8;
+ padding:25px;
+ font-size:12px;
+}
+.small{font-size:12px;color:#9caac2;line-height:2}
+</style>
 </head>
+
 <body>
-  <header class="topbar">
-    <a class="brand" href="#"><span class="brand-mark">ر</span><span>رها <b>استودیو</b></span></a>
-    <span class="private-tag"><i></i> فضای شخصی تو</span>
-  </header>
 
-  <main class="shell">
-    <section class="hero">
-      <div class="eyebrow"><span class="spark">✦</span> استودیوی خلاقیت هوش مصنوعی</div>
-      <h1>فقط بنویس؛<br><span>تصورش را زنده کن.</span></h1>
-      <p>ایده‌ات را به زبان ساده بنویس و برای ساخت ویدئوی داستانی، سینمایی یا واقعی آماده شو.</p>
-    </section>
+<header>
+ <div class="logo">RAHA VIDEO STUDIO</div>
+ <p>استودیوی هوشمند تولید ایده و پرامپت ویدئو</p>
+</header>
 
-    <section class="workspace">
-      <div class="section-head">
-        <div><span class="step">۱</span><h2>ایده ویدئوی تو</h2></div>
-        <span class="muted">متن فارسی یا انگلیسی</span>
-      </div>
-      <label class="field-label" for="prompt">چه چیزی در ویدئو ببینیم؟</label>
-      <textarea id="prompt" maxlength="1200" placeholder="مثلاً: یک مسافر تنها در خیابان‌های بارانی توکیو قدم می‌زند، نورهای نئون در آب منعکس می‌شوند، دوربین آرام از پشت او حرکت می‌کند..."></textarea>
-      <div class="under-field"><span id="counter">۰ / ۱۲۰۰</span><button class="text-button" id="clearPrompt" type="button">پاک کردن متن</button></div>
+<div class="container">
 
-      <div class="section-head options-head">
-        <div><span class="step">۲</span><h2>سبک و تنظیمات</h2></div>
-      </div>
-      <div class="field-label">سبک ویدئو</div>
-      <div class="style-grid">
-        <label class="style-option selected"><input type="radio" name="style" value="cinematic" checked><span class="style-icon">🎬</span><b>سینمایی</b><small>نورپردازی و حرکت دوربین</small></label>
-        <label class="style-option"><input type="radio" name="style" value="animation"><span class="style-icon">🪄</span><b>انیمیشن</b><small>داستانی و کارتونی</small></label>
-        <label class="style-option"><input type="radio" name="style" value="realistic"><span class="style-icon">🌄</span><b>واقع‌گرایانه</b><small>طبیعی و شبیه واقعیت</small></label>
-        <label class="style-option"><input type="radio" name="style" value="social"><span class="style-icon">📱</span><b>شبکه‌های اجتماعی</b><small>جذاب و کوتاه</small></label>
-      </div>
+ <div class="card">
+  <h2>🎬 ساخت ویدئو از متن</h2>
+  <p class="small">ایده خود را بنویس تا پرامپت حرفه‌ای ویدئو برایت آماده کنم.</p>
 
-      <div class="settings-row">
-        <div class="setting">
-          <label class="field-label" for="duration">مدت کلیپ</label>
-          <select id="duration"><option value="5">۵ ثانیه</option><option value="8">۸ ثانیه</option><option value="10">۱۰ ثانیه</option></select>
-        </div>
-        <div class="setting">
-          <label class="field-label" for="ratio">اندازه تصویر</label>
-          <select id="ratio"><option value="16:9">افقی ۱۶:۹</option><option value="9:16">عمودی ۹:۱۶</option><option value="1:1">مربعی ۱:۱</option></select>
-        </div>
-      </div>
+  <label>متن یا داستان ویدئو</label>
+  <textarea id="story" placeholder="مثلاً: یک شیر در جنگل قدم می‌زند و غروب خورشید را تماشا می‌کند..."></textarea>
 
-      <button class="generate" id="generate" type="button"><span>✦</span> آماده‌سازی ساخت ویدئو</button>
-      <p class="fineprint">در نسخه فعلی، پنل و تنظیمات آماده‌اند؛ برای تولید واقعی باید موتور ویدئوساز رایگان به سایت وصل شود.</p>
-      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
-    </section>
+  <label>سبک ویدئو</label>
+  <select id="style">
+   <option value="Cinematic">سینمایی</option>
+   <option value="Realistic">واقع‌گرایانه</option>
+   <option value="Animation">انیمیشن</option>
+   <option value="Documentary">مستند</option>
+   <option value="Commercial">تبلیغاتی</option>
+   <option value="Fantasy">تخیلی</option>
+   <option value="Horror">ترسناک</option>
+   <option value="Nature">طبیعت</option>
+  </select>
 
-    <section class="ideas">
-      <div class="ideas-title"><h2>برای شروع ایده بگیر</h2><span>روی هرکدام بزن</span></div>
-      <div class="idea-list">
-        <button class="idea" data-prompt="یک اژدهای کوچک طلایی در جنگلی مه‌آلود پرواز می‌کند، نور صبح از میان درختان می‌تابد، انیمیشن سه‌بعدی سینمایی."><span>🐉</span><span><b>ماجراجویی جادویی</b><small>اژدهای کوچک در جنگل مه‌آلود</small></span><em>←</em></button>
-        <button class="idea" data-prompt="یک شهر آینده‌نگر در شب، ماشین‌های پرنده میان برج‌های بلند حرکت می‌کنند، باران و نورهای نئون، نمای سینمایی واقع‌گرایانه."><span>🌃</span><span><b>شهر آینده</b><small>خیابان‌های نئونی و ماشین‌های پرنده</small></span><em>←</em></button>
-        <button class="idea" data-prompt="یک روباه بامزه در حال پختن نان در آشپزخانه کوچک جنگلی، سبک انیمیشن سه‌بعدی لطیف و رنگارنگ."><span>🦊</span><span><b>داستان کوتاه</b><small>روباهی که نان می‌پزد</small></span><em>←</em></button>
-      </div>
-    </section>
+  <label>مدت ویدئو</label>
+  <select id="duration">
+   <option>5 seconds</option>
+   <option>10 seconds</option>
+   <option>15 seconds</option>
+   <option>30 seconds</option>
+   <option>60 seconds</option>
+  </select>
 
-    <footer>رها استودیو · نسخه آزمایشی شخصی <span>ساخته‌شده برای خلاقیت تو ✦</span></footer>
-  </main>
-  <script src="app.js"></script>
+  <label>اندازه تصویر</label>
+  <select id="ratio">
+   <option value="9:16">عمودی - TikTok / Reels</option>
+   <option value="16:9">افقی - YouTube</option>
+   <option value="1:1">مربعی - Instagram</option>
+  </select>
+
+  <label>زبان خروجی</label>
+  <select id="language">
+   <option>Persian</option>
+   <option>English</option>
+   <option>Russian</option>
+   <option>French</option>
+  </select>
+
+  <button onclick="generate()">✨ آماده‌سازی پرامپت ویدئو</button>
+ </div>
+
+ <div class="card">
+  <h2>📽️ خروجی شما</h2>
+  <div id="result"></div>
+  <button id="download" class="secondary" style="display:none" onclick="downloadPrompt()">
+   دانلود پرامپت
+  </button>
+  <p class="small">این نسخه پرامپت تولید ویدئو آماده می‌کند. برای رندر و دانلود خود ویدئو باید موتور هوش مصنوعی به سایت متصل شود.</p>
+ </div>
+
+</div>
+
+<footer>
+RAHA VIDEO STUDIO © 2026
+<br>Created with passion
+</footer>
+
+<script>
+let finalPrompt = "";
+
+function generate(){
+ const story=document.getElementById("story").value.trim();
+
+ if(!story){
+  alert("لطفاً ابتدا داستان ویدئو را بنویس!");
+  return;
+ }
+
+ const style=document.getElementById("style").value;
+ const duration=document.getElementById("duration").value;
+ const ratio=document.getElementById("ratio").value;
+ const language=document.getElementById("language").value;
+
+ finalPrompt =
+`Create a high-quality ${style} video.
+
+STORY:
+${story}
+
+STYLE: ${style}
+DURATION: ${duration}
+ASPECT RATIO: ${ratio}
+OUTPUT LANGUAGE: ${language}
+
+VISUAL QUALITY:
+Professional lighting, detailed environment,
+smooth camera movement, realistic motion,
+beautiful composition, high-quality visuals.
+
+Make the video engaging and visually impressive.`;
+
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").textContent=finalPrompt;
+ document.getElementById("download").style.display="block";
+}
+
+function downloadPrompt(){
+ const blob=new Blob([finalPrompt],{type:"text/plain;charset=utf-8"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="raha-video-prompt.txt";
+ a.click();
+ URL.revokeObjectURL(url);
+}
+</script>
+
 </body>
 </html>
