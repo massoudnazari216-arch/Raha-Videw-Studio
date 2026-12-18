@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131d">
+  <title>رها استودیو | سازنده ویدئو با هوش مصنوعی</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">ر</span><span>رها <b>استودیو</b></span></a>
+    <span class="private-tag"><i></i> فضای شخصی تو</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="eyebrow"><span class="spark">✦</span> استودیوی خلاقیت هوش مصنوعی</div>
+      <h1>فقط بنویس؛<br><span>تصورش را زنده کن.</span></h1>
+      <p>ایده‌ات را به زبان ساده بنویس و برای ساخت ویدئوی داستانی، سینمایی یا واقعی آماده شو.</p>
+    </section>
+
+    <section class="workspace">
+      <div class="section-head">
+        <div><span class="step">۱</span><h2>ایده ویدئوی تو</h2></div>
+        <span class="muted">متن فارسی یا انگلیسی</span>
+      </div>
+      <label class="field-label" for="prompt">چه چیزی در ویدئو ببینیم؟</label>
+      <textarea id="prompt" maxlength="1200" placeholder="مثلاً: یک مسافر تنها در خیابان‌های بارانی توکیو قدم می‌زند، نورهای نئون در آب منعکس می‌شوند، دوربین آرام از پشت او حرکت می‌کند..."></textarea>
+      <div class="under-field"><span id="counter">۰ / ۱۲۰۰</span><button class="text-button" id="clearPrompt" type="button">پاک کردن متن</button></div>
+
+      <div class="section-head options-head">
+        <div><span class="step">۲</span><h2>سبک و تنظیمات</h2></div>
+      </div>
+      <div class="field-label">سبک ویدئو</div>
+      <div class="style-grid">
+        <label class="style-option selected"><input type="radio" name="style" value="cinematic" checked><span class="style-icon">🎬</span><b>سینمایی</b><small>نورپردازی و حرکت دوربین</small></label>
+        <label class="style-option"><input type="radio" name="style" value="animation"><span class="style-icon">🪄</span><b>انیمیشن</b><small>داستانی و کارتونی</small></label>
+        <label class="style-option"><input type="radio" name="style" value="realistic"><span class="style-icon">🌄</span><b>واقع‌گرایانه</b><small>طبیعی و شبیه واقعیت</small></label>
+        <label class="style-option"><input type="radio" name="style" value="social"><span class="style-icon">📱</span><b>شبکه‌های اجتماعی</b><small>جذاب و کوتاه</small></label>
+      </div>
+
+      <div class="settings-row">
+        <div class="setting">
+          <label class="field-label" for="duration">مدت کلیپ</label>
+          <select id="duration"><option value="5">۵ ثانیه</option><option value="8">۸ ثانیه</option><option value="10">۱۰ ثانیه</option></select>
+        </div>
+        <div class="setting">
+          <label class="field-label" for="ratio">اندازه تصویر</label>
+          <select id="ratio"><option value="16:9">افقی ۱۶:۹</option><option value="9:16">عمودی ۹:۱۶</option><option value="1:1">مربعی ۱:۱</option></select>
+        </div>
+      </div>
+
+      <button class="generate" id="generate" type="button"><span>✦</span> آماده‌سازی ساخت ویدئو</button>
+      <p class="fineprint">در نسخه فعلی، پنل و تنظیمات آماده‌اند؛ برای تولید واقعی باید موتور ویدئوساز رایگان به سایت وصل شود.</p>
+      <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
+    </section>
+
+    <section class="ideas">
+      <div class="ideas-title"><h2>برای شروع ایده بگیر</h2><span>روی هرکدام بزن</span></div>
+      <div class="idea-list">
+        <button class="idea" data-prompt="یک اژدهای کوچک طلایی در جنگلی مه‌آلود پرواز می‌کند، نور صبح از میان درختان می‌تابد، انیمیشن سه‌بعدی سینمایی."><span>🐉</span><span><b>ماجراجویی جادویی</b><small>اژدهای کوچک در جنگل مه‌آلود</small></span><em>←</em></button>
+        <button class="idea" data-prompt="یک شهر آینده‌نگر در شب، ماشین‌های پرنده میان برج‌های بلند حرکت می‌کنند، باران و نورهای نئون، نمای سینمایی واقع‌گرایانه."><span>🌃</span><span><b>شهر آینده</b><small>خیابان‌های نئونی و ماشین‌های پرنده</small></span><em>←</em></button>
+        <button class="idea" data-prompt="یک روباه بامزه در حال پختن نان در آشپزخانه کوچک جنگلی، سبک انیمیشن سه‌بعدی لطیف و رنگارنگ."><span>🦊</span><span><b>داستان کوتاه</b><small>روباهی که نان می‌پزد</small></span><em>←</em></button>
+      </div>
+    </section>
+
+    <footer>رها استودیو · نسخه آزمایشی شخصی <span>ساخته‌شده برای خلاقیت تو ✦</span></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
